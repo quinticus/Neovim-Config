@@ -1,3 +1,7 @@
+--- ========================= ---
+--- === TELESCOPE KEYMAPS === ---
+--- ========================= ---
+
 vim.keymap.set("n", "<leader>ff", function()
 	require("telescope.builtin").find_files()
 end, { desc = "Telescope find files" })
@@ -14,4 +18,9 @@ vim.keymap.set("n", "<leader>fh", function()
 	require("telescope.builtin").help_tags()
 end, { desc = "Telescope help tags" })
 
--- There's gotta be a better way to handle this...
+
+--- =================== ---
+--- === LSP KEYMAPS === ---
+--- =================== ---
+
+-- TODO: Add the keymaps from https://www.lazyvim.org/plugins/lsp
