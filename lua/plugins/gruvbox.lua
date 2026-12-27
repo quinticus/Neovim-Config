@@ -1,6 +1,17 @@
 return { 
 	"ellisonleao/gruvbox.nvim",
 	priority = 1000,
-	config = true,
+	config = function()
+		require("gruvbox").setup({
+			italic = {
+				strings = false,
+				emphasis = true,
+				comments = false,
+				operators = false,
+				folds = false
+			}
+		})
+		vim.cmd("colorscheme gruvbox")
+	end,
 	-- opts = ...
 }
