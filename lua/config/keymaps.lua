@@ -23,4 +23,35 @@ end, { desc = "Telescope help tags" })
 --- === LSP KEYMAPS === ---
 --- =================== ---
 
--- TODO: Add the keymaps from https://www.lazyvim.org/plugins/lsp
+vim.api.nvim_create_autocmd("LspAttach", {
+	callback = function(ev)
+		local opts = function(desc)
+			return { buffer = ev.buf, desc = desc }
+		end
+
+  	vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("Goto Definition"))
+		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts("Goto Declaration"))
+		vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts("Code Action"))
+		vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, opts("Rename"))
+	end,
+})
+
+--- ======================== ---
+--- === NEO-TREE KEYMAPS === ---
+--- ======================== ---
+
+vim.keymap.set("n", "<leader>e", function()
+	require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
+end, { desc = "Explorer NeoTree (cwd)" })
+
+vim.keymap.set("n", "<leader>fe", function()
+	require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
+end, { desc = "Explorer NeoTree (cwd)" })
+
+vim.keymap.set("n", "<leader>ge", function()
+	require("neo-tree.command").execute({ source = "git_status", toggle = true })
+end, { desc = "Git Explorer" })
+
+vim.keymap.set("n", "<leader>be", function()
+	require("neo-tree.command").execute({ source = "buffers", toggle = true })
+end, { desc = "Buffer Explorer" })
